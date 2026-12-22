@@ -31,10 +31,10 @@ public class HubScreen extends Screen {
             int t = i;
             button((tab == i ? "> " : "") + tabs[i], x + 8 + i * 74, y + 24, 72, () -> tab = t);
         }
-        button("W-", x + w - 92, y + 4, 20, () -> resize(-20, 0));
-        button("W+", x + w - 70, y + 4, 20, () -> resize(20, 0));
-        button("H-", x + w - 48, y + 4, 20, () -> resize(0, -20));
-        button("H+", x + w - 26, y + 4, 20, () -> resize(0, 20));
+        button("W-", x + w - 92, y + 4, 20, () -> resizeWindow(-20, 0));
+        button("W+", x + w - 70, y + 4, 20, () -> resizeWindow(20, 0));
+        button("H-", x + w - 48, y + 4, 20, () -> resizeWindow(0, -20));
+        button("H+", x + w - 26, y + 4, 20, () -> resizeWindow(0, 20));
 
         if (tab == 0) {
             button("Game: " + Data.GAMES[Data.game], x + 8, y + 48, 160, () -> {
@@ -77,7 +77,7 @@ public class HubScreen extends Screen {
         shown = state();
     }
 
-    private void resize(int dw, int dh) {
+    private void resizeWindow(int dw, int dh) {
         Data.width = w + dw;
         Data.height = h + dh;
         Data.save();
