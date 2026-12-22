@@ -26,7 +26,7 @@ jobs:
           test -s build/libs/donuthub-1.0.0.jar
           jar tf build/libs/donuthub-1.0.0.jar | grep -qx fabric.mod.json
         working-directory: donut-hub-26.2
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: donuthub-jar, path: donut-hub-26.2/build/libs/*.jar }
 
   release:
@@ -36,7 +36,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: donuthub-jar
           path: release-files
